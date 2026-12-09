@@ -36,8 +36,7 @@ namespace DuraIT.Avalonia.AdMob.Platforms
         )]
         protected override IPlatformHandle CreateNativeControlCore(IPlatformHandle parent)
         {
-            var context =
-                (parent as AndroidViewControlHandle)?.View?.Context
+            var context = (parent as AndroidViewControlHandle)?.View?.Context
                 ?? global::Android.App.Application.Context
                 ?? throw new InvalidOperationException(
                     "No Android context is available to create the AdMob banner view."
