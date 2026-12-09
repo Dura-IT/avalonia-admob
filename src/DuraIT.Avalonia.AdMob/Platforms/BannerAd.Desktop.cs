@@ -16,8 +16,7 @@ namespace DuraIT.Avalonia.AdMob.Platforms
         public BannerAd()
         {
             Height = 50;
-            string adUnitId =
-                AdUnitResolver.Resolve(AdUnitId, null, AdMobTestIds.Banner)
+            string adUnitId = AdUnitResolver.Resolve(AdUnitId, null, AdMobTestIds.Banner)
                 ?? "no ad unit configured";
             Child = new TextBlock
             {
