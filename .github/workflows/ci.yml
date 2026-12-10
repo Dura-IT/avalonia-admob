@@ -40,9 +40,9 @@ jobs:
           cache: true
           cache-dependency-path: '**/*.csproj'
 
-      - name: Install SonarScanner
+      - name: Restore tools
         if: ${{ env.SONAR_TOKEN != '' }}
-        run: dotnet tool install --global dotnet-sonarscanner
+        run: dotnet tool restore
 
       # dotnet-sonarscanner ignores sonar-project.properties (that file feeds the CLI scanner /
       # local Docker SonarQube only). All CI analysis config is passed here as /d: flags.
@@ -63,7 +63,7 @@ jobs:
           if [ "$EVENT_NAME" = "pull_request" ]; then
             pr_args="/d:sonar.pullrequest.key=$PR_NUMBER /d:sonar.pullrequest.branch=$PR_BRANCH /d:sonar.pullrequest.base=$PR_BASE"
           fi
-          dotnet sonarscanner begin \
+          dotnet dotnet-sonarscanner begin \
             /k:"Dura-IT_avalonia-admob" \
             /o:"durait" \
             /d:sonar.host.url="https://sonarcloud.io" \
@@ -86,7 +86,7 @@ jobs:
 
       - name: SonarCloud end
         if: ${{ env.SONAR_TOKEN != '' }}
-        run: dotnet sonarscanner end /d:sonar.token="${SONAR_TOKEN}"
+        run: dotnet dotnet-sonarscanner end /d:sonar.token="${SONAR_TOKEN}"
 
       - name: Upload coverage
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
